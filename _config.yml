@@ -61,3 +61,7 @@ exclude:
   - Gemfile.lock
   - vendor
   - node_modules
+
+# GitHub Pages would otherwise use the first heading of a page as its browser-tab title
+titles_from_headings:
+  enabled: false
