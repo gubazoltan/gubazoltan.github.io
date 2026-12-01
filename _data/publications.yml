@@ -1,0 +1,21 @@
+# Publications, shown on the Research page in this order. Add new ones at the top.
+# While this list is empty, the Research page only shows the Google Scholar link.
+#
+# Required:  title, authors, year
+# Optional:  venue   journal reference, or "preprint"
+#            arxiv   arXiv identifier. Keep the quotes, otherwise 2401.01230
+#                    is read as a number and loses its last zero
+#            doi     DOI without the https://doi.org/ part
+#            pdf     link to a PDF, e.g. /files/my-paper.pdf
+#
+# Your own name is set in bold automatically wherever the authors text contains
+# the `cite_as` value from _config.yml (currently "Z. Guba").
+#
+# An entry looks like this (without the leading "# "):
+#
+# - title: "Title of the paper"
+#   authors: A. Author, Z. Guba, and C. Coauthor
+#   venue: Phys. Rev. B 100, 123456
+#   year: 2026
+#   arxiv: "2601.01234"
+#   doi: 10.1103/PhysRevB.100.123456

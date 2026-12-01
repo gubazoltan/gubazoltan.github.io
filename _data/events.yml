@@ -1,0 +1,38 @@
+# Conferences, schools and talks, shown on the Research page in this order.
+# Add new ones at the top.
+#
+# Required:  year, name, location
+# Optional:  url           link to the event website
+#            contribution  what you presented, e.g. Talk, Poster, Invited talk
+#            title         title of that talk or poster
+#            slides        link to slides or poster, e.g. /files/my-talk.pdf
+#
+# Full example:
+#
+# - year: 2026
+#   name: Some Conference on Topological Matter
+#   location: City, Country
+#   url: https://example.org
+#   contribution: Talk
+#   title: "Title of my talk"
+#   slides: /files/my-talk.pdf
+
+- year: 2025
+  name: Trends in the Theory of Quantum Materials
+  location: Saitama, Japan
+
+- year: 2025
+  name: Topological and Correlated Matter Gordon Research Conference
+  location: Castelldefels, Spain
+
+- year: 2025
+  name: MaNEP Winter School
+  location: Saas-Fee, Switzerland
+
+- year: 2024
+  name: "International School of Physics “Enrico Fermi”: Topology and Materials"
+  location: Varenna, Italy
+
+- year: 2024
+  name: Trends in the Theory of Quantum Materials
+  location: Fribourg, Switzerland

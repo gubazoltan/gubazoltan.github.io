@@ -1,31 +1,48 @@
----
-layout: compress
----
+<!DOCTYPE html>
+<html lang="{{ site.lang | default: 'en' }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {% seo %}
+  {% feed_meta %}
+  <link rel="icon" type="image/png" href="{{ '/images/favicon.png' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 
-{% include base_path %}
+  <!-- Math: $...$ inline, $$...$$ on its own line -->
+  <script>
+    window.MathJax = {
+      tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], processEscapes: true, tags: 'ams' }
+    };
+  </script>
+  <script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
 
-<!doctype html>
-<html lang="{{ site.locale | slice: 0,2 }}" class="no-js">
-  <head>
-    {% include head.html %}
-    {% include head/custom.html %}
-  </head>
+  <header class="masthead">
+    <nav class="masthead__inner" aria-label="Main">
+      <a class="masthead__title" href="{{ '/' | relative_url }}">{{ site.title }}</a>
+      {%- for item in site.data.navigation %}
+      <a href="{{ item.url | relative_url }}">{{ item.title }}</a>
+      {%- endfor %}
+    </nav>
+  </header>
 
-  <body>
+  <div id="main">
+    <aside class="sidebar">
+      {% include sidebar.html %}
+    </aside>
+    <main class="page">
+      {{ content }}
+    </main>
+  </div>
 
-    {% include browser-upgrade.html %}
-    {% include masthead.html %}
-
-    {{ content }}
-
-    <div class="page__footer">
-      <footer>
-        {% include footer/custom.html %}
-        {% include footer.html %}
-      </footer>
+  <footer class="footer">
+    <div class="footer__inner">
+      &copy; {{ site.time | date: '%Y' }} {{ site.author.name }}.
+      Powered by <a href="https://jekyllrb.com">Jekyll</a>, with a look borrowed from
+      <a href="https://github.com/academicpages/academicpages.github.io">AcademicPages</a>.
     </div>
+  </footer>
 
-    {% include scripts.html %}
-
-  </body>
+</body>
 </html>

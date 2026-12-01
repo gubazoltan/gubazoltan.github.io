@@ -1,0 +1,27 @@
+{%- comment -%} Renders _data/publications.yml (prints nothing while that list is empty) {%- endcomment -%}
+{%- assign me = site.author.cite_as -%}
+{%- assign me_bold = '<strong>' | append: me | append: '</strong>' -%}
+{%- if site.data.publications.size > 0 %}
+<ul class="entries">
+  {%- for pub in site.data.publications %}
+  {%- if pub.doi -%}
+    {%- assign link = 'https://doi.org/' | append: pub.doi -%}
+  {%- elsif pub.arxiv -%}
+    {%- assign link = 'https://arxiv.org/abs/' | append: pub.arxiv -%}
+  {%- else -%}
+    {%- assign link = pub.pdf | relative_url -%}
+  {%- endif %}
+  <li>
+    {% if pub.doi or pub.arxiv or pub.pdf -%}
+    <a class="entries__title" href="{{ link }}">{{ pub.title }}</a>
+    {%- else -%}
+    <span class="entries__title">{{ pub.title }}</span>
+    {%- endif %}<br>
+    {{ pub.authors | replace: me, me_bold }}<br>
+    {% if pub.venue %}<em>{{ pub.venue }}</em> {% endif %}({{ pub.year }})
+    {%- if pub.arxiv %} <a class="entries__link" href="https://arxiv.org/abs/{{ pub.arxiv }}">arXiv:{{ pub.arxiv }}</a>{% endif %}
+    {%- if pub.pdf %} <a class="entries__link" href="{{ pub.pdf | relative_url }}">PDF</a>{% endif %}
+  </li>
+  {%- endfor %}
+</ul>
+{%- endif %}

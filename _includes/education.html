@@ -1,0 +1,6 @@
+{%- comment -%} Renders _data/education.yml {%- endcomment -%}
+<ul>
+  {%- for item in site.data.education %}
+  <li><strong>{{ item.degree }}</strong>, {{ item.school }}, {{ item.years }}</li>
+  {%- endfor %}
+</ul>

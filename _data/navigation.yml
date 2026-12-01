@@ -1,8 +1,8 @@
-# main links links
-main:
+# Links in the top bar, left to right (the site title always links home).
 
-  - title: "Research"
-    url: /research/
+- title: Research
+  url: /research/
 
-#  - title: "Extra"
-#    url: /extra/
+# Uncomment to show the blog in the menu:
+# - title: Extra
+#   url: /extra/

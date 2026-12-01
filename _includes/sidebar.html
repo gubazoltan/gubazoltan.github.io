@@ -1,25 +1,32 @@
-{% include base_path %}
+{%- comment -%}
+  Photo, name and links. All of the content comes from `author:` in _config.yml.
+  On narrow screens the links collapse behind the "Follow" button.
+{%- endcomment -%}
+{%- assign author = site.author -%}
+<div class="author">
+  <img class="author__avatar" src="{{ author.avatar | relative_url }}" alt="{{ author.name }}">
 
-{% if page.author_profile or layout.author_profile or page.sidebar %}
-  <div class="sidebar sticky">
-  {% if page.author_profile or layout.author_profile %}{% include author-profile.html %}{% endif %}
-  {% if page.sidebar %}
-    {% for s in page.sidebar %}
-      {% if s.image %}
-        <img src=
-        {% if s.image contains "://" %}
-          "{{ s.image }}"
-        {% else %}
-          "{{ s.image | prepend: "/images/" | prepend: base_path }}"
-        {% endif %}
-        alt="{% if s.image_alt %}{{ s.image_alt }}{% endif %}">
-      {% endif %}
-      {% if s.title %}<h3>{{ s.title }}</h3>{% endif %}
-      {% if s.text %}{{ s.text | markdownify }}{% endif %}
-    {% endfor %}
-    {% if page.sidebar.nav %}
-      {% include nav_list nav=page.sidebar.nav %}
-    {% endif %}
-  {% endif %}
+  <div class="author__content">
+    <h3 class="author__name">{{ author.name }}</h3>
+    <p class="author__bio">{{ author.bio }}</p>
   </div>
-{% endif %}
+
+  <div class="author__links">
+    <button class="author__follow" type="button" aria-expanded="false" aria-controls="author-links">Follow</button>
+    <ul id="author-links">
+      {%- if author.location %}
+      <li>{% include icon.html name="location" %} {{ author.location }}</li>
+      {%- endif %}
+      {%- for link in author.links %}
+      <li><a href="{{ link.url }}">{% include icon.html name=link.icon %} {{ link.label }}</a></li>
+      {%- endfor %}
+    </ul>
+  </div>
+</div>
+
+<script>
+  document.querySelector('.author__follow').addEventListener('click', function () {
+    var open = this.parentNode.classList.toggle('is-open');
+    this.setAttribute('aria-expanded', open);
+  });
+</script>

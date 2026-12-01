@@ -1,0 +1,18 @@
+{%- comment -%} Renders _data/events.yml {%- endcomment -%}
+<ul class="entries">
+  {%- for event in site.data.events %}
+  <li>
+    <strong>{{ event.year }}</strong> &mdash;
+    {% if event.url -%}
+    <a class="entries__title" href="{{ event.url }}">{{ event.name }}</a>
+    {%- else -%}
+    <span class="entries__title">{{ event.name }}</span>
+    {%- endif %}<br>
+    <em>{{ event.location }}</em>
+    {%- if event.contribution or event.title %}<br>
+    {{ event.contribution | default: "Talk" }}{% if event.title %}: {{ event.title }}{% endif %}
+    {%- if event.slides %} <a class="entries__link" href="{{ event.slides | relative_url }}">slides</a>{% endif %}
+    {%- endif %}
+  </li>
+  {%- endfor %}
+</ul>

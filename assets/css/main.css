@@ -1,0 +1,279 @@
+/* ==========================================================================
+   The whole stylesheet of the site. Plain CSS, no build step.
+   The look is a slimmed-down re-creation of the AcademicPages theme.
+
+   Contents:  1 Variables   2 Base text   3 Top bar   4 Layout   5 Sidebar
+              6 Lists of events and publications   7 Blog   8 Code   9 Footer
+   ========================================================================== */
+
+/* 1. Variables: change colors and fonts here ------------------------------- */
+
+:root {
+  --text: #494e52;
+  --muted: #9ba1a6;
+  --gray: #7a8288;
+  --border: #f2f3f3;
+  --border-dark: #bdc1c4;
+  --link: #52adc8;
+  --link-hover: #3e8296;
+  --accent: #007acc;          /* titles in event and publication lists */
+  --code-background: #fafafa;
+  --font: -apple-system, ".SFNSText-Regular", "San Francisco", "Roboto", "Segoe UI",
+          "Helvetica Neue", "Lucida Grande", Arial, sans-serif;
+  --font-mono: Monaco, Consolas, "Lucida Console", monospace;
+  --width: 925px;             /* page width; grows to 1280px on large screens */
+}
+
+/* 2. Base text ------------------------------------------------------------- */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  font-size: 16px;
+  background: #fff;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  margin: 0;
+  color: var(--text);
+  font-family: var(--font);
+  line-height: 1.5;
+}
+
+h1, h2, h3, h4, h5, h6 { margin: 2em 0 0.5em; line-height: 1.2; }
+h1 { margin-top: 0; font-size: 1.563em; }
+h2 { font-size: 1.25em; }
+h3 { font-size: 1em; }
+h4, h5, h6 { font-size: 0.75em; }
+
+p { margin: 0 0 1.3em; }
+ul li, ol li { margin-bottom: 0.5em; }
+li ul, li ol { margin-top: 0.5em; }
+small { font-size: 0.75em; }
+img { max-width: 100%; height: auto; }
+
+a { color: var(--link); }
+a:hover { color: var(--link-hover); }
+
+hr { margin: 1em 0; border: 0; border-top: 1px solid var(--border); }
+
+blockquote {
+  margin: 2em 1em 2em 0;
+  padding: 0 1em;
+  font-style: italic;
+  border-left: 0.25em solid var(--gray);
+}
+
+table { display: block; width: 100%; margin-bottom: 1em; overflow-x: auto; border-collapse: collapse; font-size: 0.75em; }
+th, td { padding: 0.5em; border-bottom: 1px solid var(--border-dark); text-align: left; }
+th { background: var(--border); }
+
+.page h2 { padding-bottom: 0.5em; border-bottom: 1px solid var(--border); }
+.page * + h1 { margin-top: 1.5em; }
+
+/* 3. Top bar --------------------------------------------------------------- */
+
+.masthead { border-bottom: 1px solid var(--border); }
+
+.masthead__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  max-width: var(--width);
+  margin: 0 auto;
+  padding: 1em;
+}
+
+.masthead a {
+  position: relative;
+  margin: 0 1rem;
+  padding: 0.5rem 0;
+  color: var(--gray);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.masthead a:hover { color: #5c6266; }
+
+.masthead a.masthead__title { margin: 0 calc(1rem + 2em) 0 0; font-weight: bold; }
+
+/* the bar that slides in under a link on hover */
+.masthead a::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 4px;
+  background: var(--border-dark);
+  transform: scaleX(0);
+  transition: transform 0.2s ease-in-out;
+}
+
+.masthead a:hover::before { transform: scaleX(1); }
+
+/* 4. Layout ---------------------------------------------------------------- */
+
+#main {
+  width: 100%;
+  max-width: var(--width);
+  margin: 2em auto 0;
+  padding: 0 1em;
+}
+
+.sidebar { margin-bottom: 1em; }
+.page { padding-top: 0.75em; }
+
+/* wide screens: sidebar on the left, text in a column next to it */
+@media (min-width: 57.8125em) {
+  #main {
+    display: grid;
+    grid-template-columns: 15.2542% 5.9322% 61.8644%;
+    align-items: start;
+  }
+  .sidebar { grid-column: 1; position: sticky; top: 2em; }
+  .page { grid-column: 3; min-width: 0; }
+}
+
+@media (min-width: 48em) { html { font-size: 18px; } }
+@media (min-width: 80em) { :root { --width: 1280px; } }
+
+/* 5. Sidebar --------------------------------------------------------------- */
+
+.icon {
+  display: inline-block;
+  width: 1.25em;
+  height: 1em;
+  vertical-align: -0.125em;
+  fill: currentColor;
+}
+
+.author { display: flex; align-items: flex-start; }
+
+.author__avatar { width: 36px; height: 36px; border-radius: 50%; object-fit: cover; }
+.author__content { flex: 1; padding: 0 25px 0 15px; }
+.author__name { margin: 0; font-size: 1em; }
+.author__bio { margin: 0; font-size: 0.75em; line-height: 1.5; }
+
+.author__links { position: relative; align-self: center; }
+
+.author__follow {
+  padding: 0.5em 1em;
+  color: var(--gray);
+  font: bold 0.75em var(--font);
+  background: #fff;
+  border: 1px solid var(--border-dark);
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.author__links ul {
+  display: none;
+  position: absolute;
+  right: 0;
+  z-index: 10;
+  margin: 15px 0 0;
+  padding: 10px;
+  list-style: none;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.25);
+}
+
+.author__links.is-open ul { display: block; }
+
+.author__links li { margin-bottom: 0.5em; font-size: 0.75em; line-height: 1.5; white-space: nowrap; }
+.author__links li:last-child { margin-bottom: 0; }
+.author__links a { display: block; padding: 2px 5px 2px 0; color: inherit; text-decoration: none; }
+.author__links a:hover { text-decoration: underline; }
+.author__links .icon { fill: #000; }
+.author__links .icon--linkedin { fill: #007bb6; }
+.author__links .icon--github { fill: #171516; }
+
+/* wide screens: big photo, links always visible */
+@media (min-width: 57.8125em) {
+  .author { display: block; }
+  .author__avatar { width: 100%; max-width: 175px; height: auto; aspect-ratio: 1; padding: 5px; border: 1px solid var(--border); }
+  .author__content { padding: 0; }
+  .author__name { margin-top: 10px; line-height: 1.2; }
+  .author__bio { margin: 10px 0 20px; }
+  .author__follow { display: none; }
+  .author__links ul { display: block; position: static; margin: 0; padding: 0; background: none; border: 0; box-shadow: none; }
+}
+
+/* 6. Lists of events and publications ------------------------------------- */
+
+.entries { margin: 0 0 1.3em; padding: 0; list-style: none; }
+.entries__title { color: var(--accent); text-decoration: none; }
+a.entries__title:hover { color: var(--accent); text-decoration: underline; }
+.entries__link { margin-left: 0.5em; font-size: 0.75em; white-space: nowrap; }
+
+/* 7. Blog ------------------------------------------------------------------ */
+
+.post__title { margin-bottom: 0.5em; line-height: 1; }
+.post__date { margin-bottom: 2.5em; }
+.post__tags { margin-top: 3em; color: var(--muted); font-size: 0.75em; }
+.post__tags strong { margin-right: 10px; }
+.post__tag { display: inline-block; margin-right: 5px; padding: 5px 10px; border: 1px solid var(--border-dark); border-radius: 4px; }
+
+.post-list { display: flex; flex-direction: column; gap: 1.5em; margin: 0 0 2em; }
+.post-card { padding: 1em 1.5em; background: #f8f9fa; border-radius: 8px; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04); }
+.post-card h3 { margin: 0 0 0.3em; }
+.post-card__date { margin-bottom: 0.5em; color: #888; font-size: 0.95em; }
+.post-card__excerpt { margin: 0; color: #444; }
+
+/* 8. Code ------------------------------------------------------------------ */
+
+code, pre { font-family: var(--font-mono); }
+
+:not(pre) > code {
+  padding: 0.1rem 0.3em;
+  font-size: 0.75em;
+  background: var(--code-background);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+}
+
+div.highlighter-rouge {
+  margin-bottom: 1em;
+  padding: 1em;
+  background: var(--code-background);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  box-shadow: 0 1px 1px rgba(0, 0, 0, 0.125);
+}
+
+.highlight { margin: 0; color: #586e75; font-size: 0.8em; line-height: 1.6; overflow-x: auto; }
+
+/* syntax colors (Solarized Light) */
+.highlight :is(.c, .cm, .c1, .sb) { color: #93a1a1; }
+.highlight :is(.k, .o, .cp, .cs, .gi, .kn, .kp, .ow) { color: #859900; }
+.highlight :is(.x, .gh, .gu, .kc, .no, .ni, .ne, .se) { color: #cb4b16; }
+.highlight :is(.kd, .kr, .nc, .nd, .nf, .nt, .nv, .bp, .vc, .vg, .vi) { color: #22b3eb; }
+.highlight :is(.gd, .m, .mf, .mh, .mi, .mo, .s, .sc, .s2, .si, .sx, .s1, .ss) { color: #2aa198; }
+.highlight :is(.gr, .kt, .sr) { color: #dc322f; }
+.highlight .nb { color: #b58900; }
+.highlight .ge { font-style: italic; }
+.highlight .gs { font-weight: bold; }
+
+/* 9. Footer ---------------------------------------------------------------- */
+
+.footer {
+  margin-top: auto;
+  color: var(--muted);
+  font-size: 0.6875em;
+  background: var(--border);
+  border-top: 1px solid var(--border-dark);
+}
+
+/* the gap between page content and footer */
+#main { padding-bottom: 3em; }
+
+.footer__inner { max-width: var(--width); margin: 0 auto; padding: 2em 1.4545em 2.5em; }
+.footer a { color: inherit; text-decoration: none; }
+.footer a:hover { text-decoration: underline; }
