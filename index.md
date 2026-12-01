@@ -17,6 +17,6 @@ Outside of research, I enjoy hiking in the Swiss Alps, discovering new sports, a
 
 ## Teaching
 
-I have served as a teaching assistant for the following courses:
+Courses I've helped teach:
 
 {% include teaching.html %}

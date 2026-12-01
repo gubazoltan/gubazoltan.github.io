@@ -1,6 +1,9 @@
 # Shown on the home page, in this order. Add new courses at the top.
 
 - term: Autumn 2025
+  course: Analysis 1 for Physics Students
+
+- term: Autumn 2025
   course: Linear Algebra 1 for Physics Students
 
 - term: Spring 2025
