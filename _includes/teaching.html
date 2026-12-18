@@ -1,6 +1,13 @@
 {%- comment -%} Renders _data/teaching.yml {%- endcomment -%}
 <ul>
   {%- for item in site.data.teaching %}
-  <li><strong>{{ item.term }}</strong> &ndash; {{ item.course }}</li>
+  <li>
+    <strong>{{ item.term }}</strong> &ndash;
+    {% if item.url -%}
+    <a class="course-link" href="{{ item.url | relative_url }}">{{ item.course }}</a>
+    {%- else -%}
+    {{ item.course }}
+    {%- endif %}
+  </li>
   {%- endfor %}
 </ul>
