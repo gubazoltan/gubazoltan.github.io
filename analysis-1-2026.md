@@ -9,3 +9,7 @@ academic_year: "Autumn 2026"
 *Unofficial practice sheets.*
 
 {% include worksheets.html %}
+
+## Further reading
+
+- G. B. Thomas, *Thomas' Calculus* (Pearson) – more examples and exercises
