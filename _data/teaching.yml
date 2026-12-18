@@ -1,7 +1,9 @@
 # Shown on the home page, in this order. Add new courses at the top.
+# Optional: url makes the course name a link, e.g. /teaching/analysis-1-2026/
 
 - term: Autumn 2026
   course: Analysis 1 for Physics Students
+  url: /teaching/analysis-1-2026/
 
 - term: Autumn 2025
   course: Linear Algebra 1 for Physics Students
