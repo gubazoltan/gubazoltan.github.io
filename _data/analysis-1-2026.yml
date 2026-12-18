@@ -1,0 +1,26 @@
+# Analysis 1 worksheets, shown on /teaching/analysis-1-2026/ in this order.
+#
+# Required:  title  link text
+#            file   PDF file name in files/analysis-1-2026/
+# Optional:  note   shown after the title, e.g. the topic
+#
+# Example:
+#
+# - title: Worksheet 1
+#   file: worksheet-01.pdf
+#   note: Sequences and limits
+
+- title: Week 2
+  file: w2.pdf
+
+- title: Week 6
+  file: w6.pdf
+
+- title: Week 9
+  file: w9.pdf
+
+- title: Week 13
+  file: w13.pdf
+
+- title: Midterm 2 practice
+  file: midterm2_practice.pdf
