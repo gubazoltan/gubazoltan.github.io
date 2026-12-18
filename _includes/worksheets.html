@@ -1,0 +1,14 @@
+{%- comment -%} Renders _data/analysis-1-2026.yml {%- endcomment -%}
+{%- if site.data.analysis-1-2026.size > 0 %}
+<ul class="entries">
+  {%- for sheet in site.data.analysis-1-2026 %}
+  {%- assign link = '/files/analysis-1-2026/' | append: sheet.file %}
+  <li>
+    <a class="entries__title" href="{{ link | relative_url }}">{{ sheet.title }}</a>
+    {%- if sheet.note %} &ndash; {{ sheet.note }}{% endif %}
+  </li>
+  {%- endfor %}
+</ul>
+{%- else %}
+<p>No worksheets have been uploaded yet.</p>
+{%- endif %}
